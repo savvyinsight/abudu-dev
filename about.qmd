@@ -1,0 +1,19 @@
+---
+title: About Field Notes
+aboutpage: true
+description: A place for practical AI evaluation, reading notes, and essays.
+---
+
+What would count as evidence that an AI system is getting better? That question runs through much of the writing here.
+
+**Field Notes** is a personal notebook with three shelves.
+
+[AI Evaluation](index.html?topic=AI%20Evaluation) collects practical ways to test an AI system, from writing a single pass criterion to reading a table of results. The worked examples use illustrative data unless a source is named.
+
+[Reading Notes](index.html?topic=Reading%20Notes) follows one idea from a book, essay, or paper into a new example. Each note links back to the original so you can read it for yourself.
+
+[Essays](index.html?topic=Essays) leaves room for longer questions about writing, attention, and learning.
+
+## About the site
+
+This notebook is written in Markdown and built with [Quarto](https://quarto.org/). Search runs in your browser. You can press `/` to find a piece or use the moon in the header to read in the dark.

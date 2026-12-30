@@ -1,0 +1,45 @@
+---
+title: When a successful tool call still fails
+description: A reading note on Hamel Husain and Shreya Shankar’s guide to AI evals.
+date: 2026-12-31
+sequence: 2
+categories: [Reading Notes]
+sketch: book
+---
+
+Imagine asking an assistant to publish a blog post. It saves the text, pushes the change to GitHub, waits for a green check mark, and announces that the post is live. You send the link to a friend. They get a 404.
+
+What would an evaluation have to check to catch this?
+
+## The missing observation
+
+In [their discussion of agentic workflows](https://hamel.dev/blog/posts/evals-faq/how-do-i-evaluate-agentic-workflows.html), Hamel Husain and Shreya Shankar make a useful distinction between the response from a tool and the state of the world after the tool runs.
+
+A successful push establishes that GitHub accepted the files. A successful website build establishes that the publishing software could process them. The reader is still waiting.
+
+In a Quarto project, a single line of metadata can explain the gap.
+
+```yaml
+draft: true
+```
+
+The site can build successfully while keeping that article out of the published collection. Every step the assistant reported might be true.
+
+## A test from the reader’s seat
+
+For an article meant to be public, a first check is to open its URL in a signed-out browser. Look for the expected heading and a distinctive sentence from the current revision.
+
+Checking the sentence catches a quieter failure. The page loads, the title is right, and the body is yesterday’s draft. A status code alone can’t tell the two versions apart.
+
+There’s a second useful case. Ask the assistant to **save a draft**. Now the same public link showing the new text would be a failure. The meaning of a successful action depends on what the writer asked for.
+
+## A question to carry forward
+
+Before evaluating a workflow, finish this sentence in the vocabulary of the person who requested it.
+
+> I’ll know it worked when I can …
+
+For a writer, the ending might be “open the new article from the homepage while signed out.” For a reader, it might be “find the passage that someone recommended.” Each ending suggests a slightly different test.
+
+**Original reading**  
+[AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/) by Hamel Husain and Shreya Shankar.

@@ -1,0 +1,18 @@
+---
+title: "What I learned from one wrong answer"
+description: "One specific observation, in a sentence."
+date: today
+draft: true
+categories: [AI Evaluation]
+sketch: compass
+---
+
+Start with one concrete example. Describe what happened and why it caught your attention.
+
+## What I expected
+
+What would a useful answer have done?
+
+## What I would test next
+
+Give the reader one check they can repeat or a question they can take away.

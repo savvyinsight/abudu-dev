@@ -1,0 +1,44 @@
+```{=html}
+<%
+const entries = items.map(item => {
+  const category = (item.categories || [])[0] || 'Essays';
+  const art = ({'AI Evaluation': 'compass', 'Reading Notes': 'book'})[category] || 'pencil';
+  return {item, category, sketch: item.sketch || art};
+});
+const topics = Array.from(new Set(['AI Evaluation', 'Reading Notes', 'Essays', ...entries.map(post => post.category)]))
+  .filter(topic => entries.some(post => post.category === topic));
+%>
+<div class="tools">
+  <nav class="filters" aria-label="Filter writing">
+    <button type="button" data-filter="" aria-pressed="true">All writing</button>
+    <% for (const topic of topics) { %>
+    <button type="button" data-filter="<%- topic %>" aria-pressed="false"><%= topic %></button>
+    <% } %>
+  </nav>
+  <div class="layout" role="group" aria-label="Layout">
+    <button class="iconbtn" type="button" title="List view" aria-label="List view" data-mode="list" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 5.5H21m-13.2 6.5H21M7.8 18.5H21M3 5.5h.4M3 12h.4M3 18.5h.4"/></svg>
+    </button>
+    <button class="iconbtn" type="button" title="Grid view" aria-label="Grid view" data-mode="grid" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx=".65"/><rect x="14" y="3" width="7" height="7" rx=".65"/><rect x="3" y="14" width="7" height="7" rx=".65"/><rect x="14" y="14" width="7" height="7" rx=".65"/></svg>
+    </button>
+  </div>
+</div>
+<div class="sr-only" id="filter-count" role="status"></div>
+<div class="notes">
+<% for (const {item,category,sketch} of entries) { %>
+  <article class="entry" data-topic="<%- category %>">
+    <div class="entry-info">
+      <div class="metadata"><span class="topic"><%= category %></span><span class="middot" aria-hidden="true">·</span><span class="duration"><%= item['reading-time'] %> read</span></div>
+      <h2 class="no-anchor"><a href="<%- item.path %>"><%= item.title %></a></h2>
+      <p class="summary"><%= item.description %></p>
+    </div>
+    <div class="sketch sketch-<%- sketch %>" aria-hidden="true"></div>
+  </article>
+<% } %>
+<% if (!entries.length) { %>
+<p>There are no published notes yet.</p>
+<% } %>
+</div>
+
+```

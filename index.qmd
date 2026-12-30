@@ -1,0 +1,16 @@
+---
+title: Field Notes
+pagetitle: Field Notes
+description: Writing about AI evaluation, essays and reading notes.
+home: true
+listing:
+  id: writing
+  contents: posts
+  sort: [date desc, sequence asc]
+  fields: [path, title, description, date, categories, reading-time, sketch]
+  template: _parts/entries.ejs
+  page-size: 500
+---
+
+::: {#writing}
+:::

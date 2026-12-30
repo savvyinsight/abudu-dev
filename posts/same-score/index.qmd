@@ -1,0 +1,46 @@
+---
+title: Two models, one score, different mistakes
+description: Why a 90% pass rate can hide a regression in the cases that matter most.
+date: 2026-12-31
+sequence: 4
+categories: [AI Evaluation]
+sketch: binoculars
+---
+
+Two versions of an assistant each pass 90 of 100 test cases. Would you ship the new one?
+
+Suppose the product helps readers find and edit notes. Most requests are lookups. A few involve deleting something, which makes a mistaken action harder to undo. Here’s a hypothetical evaluation split by task.
+
+| Task | Version A | Version B |
+|:--|--:|--:|
+| Find a note | 80 / 90 | 86 / 90 |
+| Confirm before deleting | 10 / 10 | 4 / 10 |
+| **Overall** | **90 / 100** | **90 / 100** |
+
+Version B gets six more lookups right. It also misses six required confirmations. If you only kept the total, the change would be invisible.
+
+## Change the mix
+
+The following calculator holds the two task-specific pass rates fixed and changes how often the assistant sees each task. Move the slider to see the effect on the combined score.
+
+```{=html}
+<div class="exercise mix">
+  <label for="share">Requests that involve deletion <strong id="fraction">10%</strong></label>
+  <input type="range" id="share" value="10" min="0" max="100" step="1">
+  <div class="mix-numbers" aria-live="polite">
+    <span>Version A <strong id="scoreA">90.0%</strong></span>
+    <span>Version B <strong id="scoreB">90.0%</strong></span>
+  </div>
+  <noscript>The starting mix is 90% lookups and 10% deletion requests.</noscript>
+</div>
+```
+
+At a 10% share, the two scores tie. At 25%, version A reaches 91.7% and version B falls to 81.7%. The models haven’t changed. The weights have.
+
+## Decide which mistakes can trade places
+
+If a product requires confirmation before every deletion, make that a separate release criterion. A gain in search quality can’t satisfy it.
+
+Ten deletion cases also leave a lot of uncertainty. A perfect score on those ten is a reason to try harder cases. What happens when two notes have the same title? When a reader says “never mind” after choosing a note? When a page refreshes between selection and confirmation?
+
+A useful release report keeps the counts, the individual cases that changed, and the reason each test exists. The next person can then argue about what matters with the evidence in front of them.

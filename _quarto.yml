@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: dist
+  render:
+    - index.qmd
+    - about.qmd
+    - posts/**/*.qmd
+  resources:
+    - assets/
+
+website:
+  title: "abudu.dev"
+  description: "Field Notes — writing about AI evaluation, reading, and the questions in between."
+  favicon: assets/mark.svg
+  search: true
+  draft-mode: gone
+
+format:
+  html:
+    theme: none
+    anchor-sections: false
+    code-copy: false
+    css: assets/site.css
+    toc: false
+    html-math-method: mathml
+    date-format: "MMMM D, YYYY"
+    include-in-header: _parts/head.html
+    include-before-body: _parts/header.html
+    include-after-body: _parts/footer.html
+    template-partials:
+      - _parts/title-block.html
+lang: en

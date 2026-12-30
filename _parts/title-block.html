@@ -1,0 +1,15 @@
+$if(home)$
+<header id="title-block-header" class="quarto-title-block hero" aria-labelledby="home-title">
+  <div class="intro">
+    <h1 class="title" id="home-title">Field <em>Notes</em><span>.</span></h1>
+    <p>Writing about AI evaluation, the essays I read, and the questions that stay with me.</p>
+  </div>
+  <img class="landscape" src="/assets/alpine.webp" width="1983" height="793" alt="A sailboat on an alpine lake, beneath a red sun and blue mountains." fetchpriority="high">
+</header>
+$else$
+<header id="title-block-header" class="quarto-title-block page-heading $if(aboutpage)$about-heading$endif$">
+  $if(categories)$<div class="topic">$for(categories)$<a href="/index.html" data-filter-link>$categories$</a>$sep$ · $endfor$</div>$endif$
+  <h1 class="title">$title$</h1>
+  $if(date)$<div class="post-date">$date$</div>$endif$
+</header>
+$endif$

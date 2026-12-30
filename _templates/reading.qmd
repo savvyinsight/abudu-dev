@@ -1,0 +1,22 @@
+---
+title: "An idea worth keeping"
+description: "What changed after reading the essay?"
+date: today
+draft: true
+categories: [Reading Notes]
+sketch: book
+---
+
+[Title of the original essay](https://example.com/) by the author.
+
+## The idea
+
+Explain one claim in your own words. Link to the passage that made you pause.
+
+## A different example
+
+Where else would this idea apply? Where would it break?
+
+## A question to keep
+
+What would you like to find out next?

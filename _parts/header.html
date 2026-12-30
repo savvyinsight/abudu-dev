@@ -1,0 +1,28 @@
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast" id="top">
+  <div class="measure mast-row">
+    <a class="brand" href="/index.html"><img src="/assets/mark.svg" alt="" height="37" width="48">abudu.dev</a>
+    <nav aria-label="Main">
+      <a href="/index.html" class="nav-writing">Writing</a>
+      <a href="/about.html" class="nav-about">About</a>
+      <span class="bar"></span>
+      <button type="button" class="iconbtn search-open" title="Search writing (/)" aria-label="Search writing" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7.35"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button type="button" class="iconbtn color-mode" title="Switch to dark mode" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+        <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m10 8h-2m-8 10v-2M2 12h2m13.6-5.6L19 5m-.1 14-1.4-1.4m-11.2 0L5 19m0-14 1.4 1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<dialog id="lookup" aria-label="Search writing">
+  <form method="dialog" class="query">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7.35"/><path d="m16 16 5 5"/></svg>
+    <input type="search" aria-label="Search articles and notes" placeholder="Search articles and notes" autocomplete="off" autofocus>
+    <button class="iconbtn" aria-label="Close search" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </form>
+  <p role="status" class="results-status"></p>
+  <div class="results"></div>
+</dialog>
+<main id="main" class="measure">

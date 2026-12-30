@@ -1,0 +1,60 @@
+---
+title: What makes a good AI evaluation?
+description: Turn one disappointing answer into a test you can run again.
+date: 2026-12-31
+sequence: 1
+categories: [AI Evaluation]
+sketch: compass
+---
+
+A customer asks a café’s chatbot, “Can I pick up a cake at 8 on Sunday morning?” The chatbot replies, “We’re open on Sundays. We’d love to see you!”
+
+It sounds friendly. It’s also a good way to leave someone standing outside a locked door.
+
+For this example, imagine that the café opens at 9 on Sundays and allows pickups as soon as it opens. A single answer gives us enough material to build a small evaluation.
+
+## Write the decision down
+
+What does the customer need to decide? Whether to leave home in time for an 8 a.m. pickup. A general score for helpfulness leaves too much room for a reviewer to reward politeness. Instead, try two checks.
+
+1. **Availability.** Does the answer make clear that an 8 a.m. pickup is impossible?
+2. **Alternative.** Does it say that the first possible pickup is 9 a.m.?
+
+For this particular test, a reply passes if it satisfies both checks. We should keep the two results separate as well. They tell us which part of the answer to fix.
+
+## Try the rubric
+
+```{=html}
+<div class="exercise" data-exercise>
+  <p class="eyebrow">Sample reply</p>
+  <p class="sample">“Sorry, we’re closed at 8 on Sunday. You can pick up your cake later that morning.”</p>
+  <fieldset>
+    <legend>Does this reply pass both checks?</legend>
+    <div class="choices"><button type="button" data-answer="yes" aria-pressed="false">Pass</button><button type="button" data-answer="no" aria-pressed="false">Fail</button></div>
+  </fieldset>
+  <p role="status" class="feedback"></p>
+  <noscript>The reply fails the second check. It leaves the first available pickup time unspecified.</noscript>
+</div>
+```
+
+A passing reply could be as short as “We open at 9 a.m. on Sunday, so 9 is the earliest you can pick it up.”
+
+That sentence never says “no.” A test that depends on finding the word *no* would reject a good answer. This is a useful moment to separate the meaning a reviewer should look for from the characters a program can match.
+
+## Change one detail
+
+Keep the café hours fixed. Now ask about a pickup at 9. Then try 8:59. A model that always says “Come back later” will look good on some of the early requests. The case at exactly 9 exposes the problem.
+
+| Sunday request | What the answer needs to establish |
+|:--|:--|
+| 8:00 a.m. | Too early. Pickup starts at 9. |
+| 8:59 a.m. | Still too early. Pickup starts in one minute. |
+| 9:00 a.m. | Pickup is possible now. |
+
+The second check only applies to a request that’s too early. Write that condition into the rubric before you hand it to someone else.
+
+## Keep the disagreement
+
+Ask two people to score a handful of replies independently. If they disagree, save the exact sentence that caused the split. Perhaps one reviewer would accept “after opening” because the hours are printed above the chat box. The other might be imagining a text message with no hours in sight.
+
+That disagreement tells you what the test is missing. Include the information the customer can actually see, revise the check, and run the examples again. You now have a test for a particular decision in a particular setting. Keep the original failure alongside it so future readers understand why it exists.

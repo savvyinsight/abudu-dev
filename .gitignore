@@ -1,0 +1,9 @@
+dist/
+.quarto/
+.DS_Store
+/.venv/
+/.env
+**/.ipynb_checkpoints/
+
+/.quarto/
+**/*.quarto_ipynb
